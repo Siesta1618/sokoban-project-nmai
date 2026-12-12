@@ -1,38 +1,30 @@
-# Sokoban: đánh giá BFS và A*
+# Sokoban + AI
 
-Đồ án môn Trí tuệ nhân tạo — so sánh BFS và A* khi giải Sokoban.
+Game Sokoban chạy trong Jupyter Notebook, có AI tự đăng nhập và chơi bằng thuật toán tìm kiếm.
 
-## Cấu trúc
-
-```
-sokoban/
-  level.py      # biểu diễn bàn cờ, sinh trạng thái kế
-  bfs.py        # BFS
-  heuristic.py  # heuristic (Manhattan / matching) và phát hiện ô chết
-  astar.py      # A*
-  levels.py     # bộ 11 level thử nghiệm
-  benchmark.py  # chạy thực nghiệm, đo node/thời gian/bộ nhớ
-run_benchmark.py  # chạy benchmark, xuất results.csv
-Project report N07.ipynb  # báo cáo
-```
-
-## Chạy
+## Cài đặt
 
 ```bash
-python3 -m pip install -r requirements.txt
-python3 run_benchmark.py
+python -m venv .venv
+.venv\Scripts\activate          # Windows
+pip install -r requirements.txt
 ```
 
-Kết quả in ra bảng so sánh và lưu vào `results.csv`.
+Mở `sokoban_ai.ipynb`, chọn kernel `.venv` rồi chạy **Run All**.
 
-## Định dạng level
+## Nội dung notebook
 
-| Ký tự | Ý nghĩa |
-|-------|---------|
-| `#` | Tường |
-| ` ` | Sàn trống |
-| `.` | Ô đích |
-| `$` | Hộp |
-| `*` | Hộp trên đích |
-| `@` | Người chơi |
-| `+` | Người chơi trên đích |
+| Mục | Nội dung |
+|---|---|
+| §1 | Cài đặt & import |
+| §2 | Level (định dạng XSB) |
+| §3 | Game engine: `Level`, `SokobanGame` |
+| §4 | Hiển thị: vẽ bàn chơi, phát lại, xuất GIF vào `outputs/` |
+| §5 | Người chơi thật (nút bấm ipywidgets) |
+| §6 | Giao thức đăng nhập: `GameServer` và `Agent` |
+| §7 | Thuật toán tìm kiếm: BFS, DFS, UCS, A* (có cắt nhánh ô chết) |
+| §8 | AI agent: `SearchAgent`, `RandomAgent` |
+| §9 | Demo: AI đăng nhập và tự chơi |
+| §10 | Thực nghiệm, so sánh và nhận xét (chạy khoảng 2–4 phút) |
+
+> Trước khi nộp: **Restart & Run All** để lưu toàn bộ output (hình, GIF) vào file `.ipynb`.
