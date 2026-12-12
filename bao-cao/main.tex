@@ -1,0 +1,121 @@
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Font & ngôn ngữ ----------
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\setmonofont{Liberation Mono}
+
+% ---------- Trang ----------
+\usepackage[a4paper,left=2.0cm,right=2.0cm,top=1.8cm,bottom=1.7cm]{geometry}
+\usepackage{indentfirst}
+\linespread{1.03}
+\setlength{\parindent}{0.9cm}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2.5em}
+\raggedbottom
+
+% ---------- Gói ----------
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+
+\hypersetup{
+  pdftitle={Báo cáo Project: Giải trò chơi Sokoban bằng các thuật toán tìm kiếm},
+  pdfauthor={Nhóm N07},
+  pdfsubject={Trí tuệ nhân tạo}
+}
+\setlength{\headheight}{14pt}
+\fancyhf{}
+\fancyhead[L]{\small Báo cáo Project, Nhóm N07}
+\fancyhead[R]{\small\rightmark}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\sectionmark}[1]{\markright{#1}}
+
+% ---------- Định dạng ----------
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\refname}{Tài liệu tham khảo}
+\captionsetup{font=small,labelfont=bf,skip=3pt}
+\captionsetup[table]{position=top}
+\renewcommand{\arraystretch}{1.08}
+\setlist[itemize]{leftmargin=1.2em,itemsep=1pt,topsep=2pt}
+
+\begin{document}
+\pagenumbering{roman}
+
+% ---------- Bìa ----------
+\begin{titlepage}
+\setlength{\parindent}{0pt}
+\begin{tikzpicture}[remember picture, overlay]
+  \draw[line width=1pt]
+    ([xshift=1.1cm,yshift=1.1cm]current page.south west)
+    rectangle
+    ([xshift=-1.1cm,yshift=-1.1cm]current page.north east);
+  \draw[line width=0.4pt]
+    ([xshift=1.3cm,yshift=1.3cm]current page.south west)
+    rectangle
+    ([xshift=-1.3cm,yshift=-1.3cm]current page.north east);
+\end{tikzpicture}
+\centering
+\noindent\makebox[\textwidth][c]{\includegraphics[height=3.0cm]{figures/hust-logo.pdf}}\par
+\vspace{0.35cm}
+{\large\bfseries ĐẠI HỌC BÁCH KHOA HÀ NỘI\par}
+{\large\bfseries TRƯỜNG CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG\par}
+\vspace{1.0cm}
+{\Large\bfseries BÁO CÁO PROJECT\par}
+\vspace{0.3cm}
+{\large Môn học: Trí tuệ nhân tạo \quad Lớp: TTNT-162297\par}
+\vspace{0.9cm}
+{\Large\bfseries Đề tài:\par}
+\vspace{0.2cm}
+{\LARGE\bfseries Giải trò chơi Sokoban\par}
+{\LARGE\bfseries bằng các thuật toán tìm kiếm\par}
+\vspace{1.1cm}
+
+\begin{tabular}{rl}
+Giảng viên hướng dẫn: & ............................ \\
+Nhóm: & N07 \\
+\end{tabular}
+
+\vfill
+{\bfseries Danh sách thành viên\par}
+\vspace{0.3cm}
+\begin{tabular}{@{}cll@{}}
+\toprule
+STT & Họ và tên & MSSV \\
+\midrule
+1 & Nguyễn Ngọc Quang & 202516236 \\
+2 & Nguyễn Việt Khánh & 202516138 \\
+3 & Nguyễn Quang Trung & 202516277 \\
+4 & Cao Ngọc Trường Sơn & 202516243 \\
+\bottomrule
+\end{tabular}
+\vspace{1.0cm}
+
+{\small Hà Nội, tháng 12 năm 2026\par}
+\end{titlepage}
+
+\pagenumbering{arabic}
+\pagestyle{fancy}
+
+\input{sections/01-gioi-thieu}
+\input{sections/02-phuong-phap}
+\input{sections/03-cai-dat}
+\input{sections/04-thuc-nghiem}
+\input{sections/05-ket-luan}
+
+\end{document}

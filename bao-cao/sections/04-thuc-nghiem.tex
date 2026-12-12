@@ -1,0 +1,31 @@
+\section{Thực nghiệm}
+
+Mỗi thuật toán được chạy trên 8 level Microban với giới hạn 10 giây cho mỗi lần giải, trên cùng một máy. Bảng~\ref{tab:results} tổng hợp kết quả trung bình; Hình~\ref{fig:results} biểu diễn số node, thời gian và chi phí của từng thuật toán.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Kết quả trung bình trên 8 level}
+\label{tab:results}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Thuật toán & Giải & Số bước & Chi phí & Node & Thời gian (s) & $\mu$s/node \\
+\midrule
+BFS & 8/8 & 37.75 & 48.25 & 59\,648 & 0.13 & 2.18 \\
+DFS & 8/8 & 415.38 & 489.38 & 62\,830 & 0.11 & 1.69 \\
+UCS & 8/8 & 38.25 & 47.75 & 55\,709 & 0.16 & 2.89 \\
+A*  & 8/8 & 38.50 & 47.75 & 22\,901 & 0.11 & 5.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/ket-qua.png}
+\caption{Số node mở rộng, thời gian chạy (thang log) và chi phí lời giải của bốn thuật toán. Ô cam trong biểu đồ chi phí là lời giải không tối ưu; $\times k$ là số lần đắt hơn UCS.}
+\label{fig:results}
+\end{figure}
+
+\paragraph{Nhận xét.} Cả bốn thuật toán giải được toàn bộ 8 level. BFS tối ưu theo số bước nhưng chưa chắc rẻ nhất: ở \texttt{mb\_50}, BFS đi 76 bước, đẩy 23 lần (chi phí 99), còn UCS đi 80 bước, đẩy 17 lần (chi phí 97). UCS và A* cho lời giải tối ưu theo chi phí trên cả 8 level. DFS cho lời giải tệ nhất, trung bình 415 bước; ở \texttt{mb\_05}, DFS đi 2\,399 bước với chi phí gấp 85 lần tối ưu.
+
+Heuristic giúp A* giảm 55--74\% số node ở \texttt{mb\_02}, \texttt{mb\_04}, \texttt{mb\_05}, \texttt{mb\_52}, nhưng chỉ 3--7\% ở \texttt{mb\_01}, \texttt{mb\_11}, \texttt{mb\_50} --- những level mà tường buộc thùng đi vòng nên khoảng cách Manhattan đánh giá quá thấp. Mỗi node của A* tốn khoảng 1,7 lần thời gian của UCS (5,00 so với 2,89 $\mu$s/node) do phải tính heuristic, nên A* chỉ nhanh hơn khi số node tiết kiệm đủ lớn. Level \texttt{mb\_05} (4 thùng, không thùng nào ở sẵn đích) là khó nhất: BFS và UCS mở rộng trên 350\,000 node và mất vài giây, trong khi các level còn lại đều dưới 1 giây.
