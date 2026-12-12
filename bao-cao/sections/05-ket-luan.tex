@@ -1,0 +1,33 @@
+\section{Kết luận và hướng phát triển}
+
+Chương trình cài đặt đủ game engine, giao diện chơi và bốn thuật toán; mọi lời giải được phát lại để kiểm chứng trước khi tính chỉ số. BFS tối ưu theo số bước; UCS và A* tối ưu theo chi phí; A* mở rộng ít node nhất nhờ heuristic Manhattan. DFS không phù hợp vì lời giải dài và chi phí cao.
+
+Hạn chế: heuristic chưa ghép cặp thùng-đích và chưa tính tường; chưa phát hiện deadlock~\cite{junghanns}; frontier còn lưu cả chuỗi đường đi. Hướng phát triển: ghép cặp tối ưu (Hungarian) hoặc khoảng cách đẩy thật, cắt nhánh deadlock, lưu con trỏ cha thay vì chuỗi nước đi, mở rộng bộ level.
+
+\paragraph{Phân công.} Bảng~\ref{tab:division} liệt kê công việc từng thành viên.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Phân công công việc}
+\label{tab:division}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+\textbf{Thành viên} & \textbf{Đầu công việc} \\
+\midrule
+Nguyễn Ngọc Quang & BFS, thực nghiệm, biểu đồ, giao thức solver \\
+Nguyễn Việt Khánh & DFS, hiển thị, giao diện chơi, bộ level + thống kê \\
+Nguyễn Quang Trung & UCS, game engine, kiểm thử + replay \\
+Cao Ngọc Trường Sơn & A*, phân tích, đánh giá, báo cáo + slide \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{0pt}
+\bibitem{skinner} D. W. Skinner, \emph{Microban}, bộ level Sokoban, 2000.
+\bibitem{aima} S. Russell, P. Norvig, \emph{Artificial Intelligence: A Modern Approach}, 4th ed., Pearson, 2021.
+\bibitem{astar} P. E. Hart, N. J. Nilsson, B. Raphael, ``A Formal Basis for the Heuristic Determination of Minimum Cost Paths,'' \emph{IEEE Transactions on Systems Science and Cybernetics}, 4(2):100-107, 1968.
+\bibitem{junghanns} A. Junghanns, J. Schaeffer, ``Sokoban: Enhancing general single-agent search methods using domain knowledge,'' \emph{Artificial Intelligence}, 129(1-2):219-251, 2001.
+\end{thebibliography}

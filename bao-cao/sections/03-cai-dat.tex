@@ -1,6 +1,6 @@
 \section{Cài đặt}
 
-Chương trình được cài đặt trong một Jupyter Notebook bằng Python, dùng \texttt{matplotlib} để vẽ bàn cờ, \texttt{ipywidgets} cho giao diện chơi và \texttt{pandas} cho bảng kết quả. Mã nguồn chia thành các khối độc lập như Bảng~\ref{tab:modules}.
+Chương trình là một Jupyter Notebook Python, dùng \texttt{matplotlib} vẽ bàn cờ, \texttt{ipywidgets} cho giao diện và \texttt{pandas} cho bảng kết quả. Các khối chính ở Bảng~\ref{tab:modules}.
 
 \begin{table}[H]
 \centering
@@ -22,8 +22,8 @@ Thực nghiệm & Chạy 4 thuật toán trên 8 level, tổng hợp bằng pand
 \end{tabularx}
 \end{table}
 
-\paragraph{Game engine.} Trạng thái là tuple bất biến gồm vị trí người chơi và \texttt{frozenset} vị trí thùng, nên dùng trực tiếp làm khóa trong \texttt{set}/\texttt{dict}. Hàm \texttt{step} trả về trạng thái mới kèm cờ \texttt{pushed} để tính chi phí và số lần đẩy; hàm \texttt{is\_win} kiểm tra tập đích là tập con của tập thùng. Hàm \texttt{replay} phát lại một chuỗi nước đi, kiểm tra từng nước hợp lệ và xác nhận trạng thái thắng bằng \texttt{assert}, nhờ đó mọi lời giải do solver trả về đều được kiểm chứng trước khi đưa vào thực nghiệm.
+\paragraph{Game engine.} Trạng thái là tuple bất biến gồm vị trí người chơi và \texttt{frozenset} vị trí thùng, dùng làm khóa trong \texttt{set}/\texttt{dict}. \texttt{step} trả về trạng thái mới và cờ \texttt{pushed} để tính chi phí, số lần đẩy; \texttt{is\_win} kiểm tra tập đích là tập con của tập thùng. \texttt{replay} phát lại một chuỗi nước đi, \texttt{assert} từng nước hợp lệ và trạng thái thắng, nên mọi lời giải đều được kiểm chứng trước khi tính chỉ số.
 
-\paragraph{Giao thức solver.} Mọi thuật toán có cùng chữ ký \texttt{solver(level, time\_limit) -> (path, expanded)}. Hàm \texttt{run} gọi solver, đo thời gian, phát lại lời giải để tính số bước, số lần đẩy và chi phí. Cách tổ chức này cho phép thêm thuật toán mới mà không phải sửa giao diện hay phần thực nghiệm.
+\paragraph{Giao thức solver.} Mọi thuật toán có cùng chữ ký \texttt{solver(level, time\_limit) -> (path, expanded)}. Hàm \texttt{run} gọi solver, đo thời gian và phát lại lời giải để tính số bước, số lần đẩy, chi phí. Thêm thuật toán mới không cần sửa giao diện hay phần thực nghiệm.
 
-\paragraph{Giao diện.} Giao diện chơi dùng dropdown chọn level, bốn nút mũi tên, nút Undo và Reset. Bàn cờ được vẽ bằng matplotlib rồi cập nhật dưới dạng ảnh PNG; trạng thái thắng và số bước, số lần đẩy được hiển thị ngay dưới bàn chơi. Toàn bộ luật chơi nằm trong \texttt{step}/\texttt{is\_win}, nên giao diện và các thuật toán dùng chung một cài đặt.
+\paragraph{Giao diện.} \texttt{play\_ui} có dropdown chọn level, bốn nút mũi tên, Undo và Reset. Bàn cờ vẽ bằng matplotlib và cập nhật dưới dạng ảnh PNG; số bước và số lần đẩy hiển thị bên dưới. Luật chơi nằm trong \texttt{step}/\texttt{is\_win} nên giao diện và các thuật toán dùng chung một cài đặt.

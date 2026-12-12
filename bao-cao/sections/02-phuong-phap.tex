@@ -1,18 +1,18 @@
 \section{Phương pháp}
 
-Bốn thuật toán dùng chung một giao thức \texttt{solver(level, time\_limit)} trả về đường đi và số node đã mở rộng. Mỗi thuật toán duy trì một frontier và một tập trạng thái đã gặp để tránh duyệt lại.
+Bốn thuật toán dùng chung giao thức \texttt{solver(level, time\_limit) -> (path, expanded)}. Mỗi thuật toán giữ một frontier và tập trạng thái đã gặp.
 
-\paragraph{BFS.} Frontier là hàng đợi FIFO nên các trạng thái được duyệt theo từng lớp độ sâu. Lời giải đầu tiên lấy ra khỏi hàng đợi có số bước nhỏ nhất, do đó BFS tối ưu theo số bước. Nhược điểm là bộ nhớ lớn vì phải lưu toàn bộ frontier.
+\paragraph{BFS.} Frontier là hàng đợi FIFO, duyệt theo từng lớp. Lời giải đầu tiên có số bước nhỏ nhất, nên BFS tối ưu theo số bước; đổi lại phải giữ toàn bộ frontier trong bộ nhớ~\cite{aima}.
 
-\paragraph{DFS.} Frontier là ngăn xếp LIFO nên thuật toán luôn đi sâu theo nhánh mới nhất. DFS không tối ưu: lời giải thường dài và vòng vèo, thậm chí đi qua cùng một vùng nhiều lần.
+\paragraph{DFS.} Frontier là ngăn xếp LIFO, luôn đi theo nhánh mới nhất. DFS không tối ưu: lời giải thường dài và có thể đi lại nhiều lần trên cùng một vùng~\cite{aima}.
 
-\paragraph{UCS.} Frontier là hàng đợi ưu tiên theo $g(n)$, tổng chi phí đã đi. Mỗi trạng thái lưu chi phí nhỏ nhất đã biết; phần tử lấy ra có chi phí lớn hơn bản ghi sẽ bị bỏ qua. Vì mọi chi phí đều dương, UCS tối ưu theo chi phí.
+\paragraph{UCS.} Frontier là hàng đợi ưu tiên theo $g(n)$, tổng chi phí đã đi. Trạng thái lưu chi phí nhỏ nhất đã biết; phần tử có $g$ lớn hơn bản ghi bị bỏ qua. Chi phí dương nên UCS tối ưu theo chi phí~\cite{aima}.
 
-\paragraph{A*.} A* giống UCS nhưng ưu tiên theo $f(n) = g(n) + h(n)$. Heuristic được dùng là tổng khoảng cách Manhattan từ mỗi thùng đến ô đích gần nhất, nhân chi phí đẩy:
+\paragraph{A*.} A* ưu tiên theo $f(n) = g(n) + h(n)$. Heuristic là tổng khoảng cách Manhattan từ mỗi thùng đến đích gần nhất, nhân chi phí đẩy:
 \begin{equation}
 h(s) = 2 \sum_{b \in B} \min_{g \in G} \bigl(|r_b - r_g| + |c_b - c_g|\bigr).
 \label{eq:heuristic}
 \end{equation}
-Mỗi thùng muốn tới đích phải được đẩy ít nhất số ô Manhattan tương ứng và mỗi lần đẩy tốn 2, nên $h$ không vượt quá chi phí thật. Heuristic này bỏ qua tương tác giữa các thùng và tường, vì vậy vẫn admissible; do đó A* trả lời giải tối ưu và thường mở rộng ít node hơn UCS~\cite{astar,aima}.
+Mỗi thùng phải được đẩy ít nhất khoảng cách Manhattan và mỗi lần đẩy tốn 2, nên $h$ không vượt quá chi phí thật. Heuristic bỏ qua tương tác thùng-thùng và thùng-tường nhưng vẫn admissible, nên A* tối ưu và mở rộng ít node hơn UCS~\cite{astar,aima}.
 
-\paragraph{Giới hạn thời gian.} Mỗi lần giải có thể đặt giới hạn thời gian. Khi hết giờ, solver trả về \texttt{None} cùng số node đã mở rộng; kết quả được ghi nhận là không giải được trong thời gian cho phép. Trong thực nghiệm, giới hạn là 10 giây cho mỗi cặp (level, thuật toán).
+\paragraph{Giới hạn thời gian.} Khi hết giờ, solver trả về \texttt{None} và số node đã mở rộng. Thực nghiệm đặt giới hạn 10 giây cho mỗi cặp (level, thuật toán).

@@ -1,10 +1,10 @@
 \section{Giới thiệu}
 
-Sokoban là trò chơi giải đố trên lưới: người chơi đẩy các thùng hàng vào ô đích trong một mê cung. Người chơi di chuyển bốn hướng, không đi xuyên tường và chỉ đẩy được một thùng nếu ô ngay sau thùng trống; không kéo thùng và không đẩy hai thùng cùng lúc. Trò chơi thắng khi mọi ô đích đều có thùng. Luật chơi đơn giản nhưng không gian trạng thái tăng theo tổ hợp vị trí các thùng; một nước đẩy sai có thể làm thùng kẹt vào góc và không thể sửa.
+Sokoban là trò chơi giải đố trên lưới: người chơi đẩy thùng vào các ô đích. Người chơi đi bốn hướng, không xuyên tường và chỉ đẩy được một thùng khi ô ngay sau trống; không kéo thùng. Trò chơi thắng khi mọi ô đích đều có thùng. Không gian trạng thái tăng theo tổ hợp vị trí các thùng, và một nước đẩy sai có thể làm thùng kẹt vào góc.
 
-Đề tài mô hình hóa Sokoban thành bài toán tìm kiếm trên không gian trạng thái, cài đặt game engine và giao diện chơi trong Jupyter Notebook, sau đó so sánh bốn thuật toán BFS, DFS, UCS và A*. Tiêu chí so sánh gồm khả năng giải, số bước, số lần đẩy, chi phí, số node mở rộng và thời gian chạy.
+Báo cáo mô hình hóa Sokoban thành bài toán tìm kiếm, cài đặt game engine và giao diện chơi trong Jupyter Notebook, rồi so sánh BFS, DFS, UCS và A*. Các chỉ số so sánh gồm khả năng giải, số bước, số lần đẩy, chi phí, số node mở rộng và thời gian chạy.
 
-\paragraph{Mô hình hóa.} Trạng thái là cặp $(p, B)$, trong đó $p$ là vị trí người chơi và $B$ là tập vị trí các thùng. Hành động là một trong bốn hướng $U, D, L, R$. Một nước đi hợp lệ nếu ô đích không phải tường; nếu ô đích có thùng thì ô ngay sau thùng phải trống, thùng được dịch sang ô đó. Chi phí đi là 1, chi phí đẩy là 2. Bảng~\ref{tab:model} tóm tắt mô hình.
+\paragraph{Mô hình hóa.} Trạng thái là cặp $(p, B)$, với $p$ là vị trí người chơi và $B$ là tập vị trí thùng. Hành động là $U, D, L, R$. Nước đi hợp lệ nếu ô đích không phải tường; nếu ô đích có thùng thì ô sau thùng phải trống. Chi phí đi là 1, chi phí đẩy là 2. Bảng~\ref{tab:model} tóm tắt mô hình.
 
 \begin{table}[H]
 \centering
@@ -24,4 +24,4 @@ Chi phí & Đi 1, đẩy 2 \\
 \end{tabularx}
 \end{table}
 
-\paragraph{Dữ liệu.} Bộ level lấy từ Microban của David W. Skinner~\cite{skinner}, lưu ở định dạng XSB với các ký tự \texttt{\#} (tường), \texttt{.} (đích), \texttt{\$} (thùng), \texttt{*} (thùng trên đích), \texttt{@} (người chơi) và \texttt{+} (người chơi trên đích). Thực nghiệm dùng 8 level \texttt{mb\_01}, \texttt{mb\_02}, \texttt{mb\_04}, \texttt{mb\_05}, \texttt{mb\_11}, \texttt{mb\_17}, \texttt{mb\_50}, \texttt{mb\_52}, kích thước 6$\times$8 đến 8$\times$9, mỗi level có 2--4 thùng.
+\paragraph{Dữ liệu.} Bộ level lấy từ Microban của Skinner~\cite{skinner}, lưu ở định dạng XSB: \texttt{\#} tường, \texttt{.} đích, \texttt{\$} thùng, \texttt{*} thùng trên đích, \texttt{@} người chơi, \texttt{+} người chơi trên đích. Thực nghiệm dùng 8 level \texttt{mb\_01}, \texttt{mb\_02}, \texttt{mb\_04}, \texttt{mb\_05}, \texttt{mb\_11}, \texttt{mb\_17}, \texttt{mb\_50}, \texttt{mb\_52}, kích thước 6$\times$6 đến 8$\times$10, mỗi level có 2-4 thùng.
